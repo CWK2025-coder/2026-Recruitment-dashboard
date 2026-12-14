@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>
+/* [project]/src/app/globals.css [app-client] (css) */
+:root {
+  --bg: #f6f7f9;
+  --panel: #fff;
+  --border: #e3e6ea;
+  --ink: #16191d;
+  --ink-2: #5b6472;
+  --ink-3: #8b95a3;
+  --accent: #2f5d8a;
+  --accent-soft: #eaf1f8;
+  --good: #1f7a4d;
+  --good-soft: #e6f4ec;
+  --warn: #9a6212;
+  --warn-soft: #fdf3e0;
+  --bad: #a33227;
+  --bad-soft: #fbecea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, PingFang HK, Microsoft JhengHei, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.masthead {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 28px 0 18px;
+  display: flex;
+}
+
+.masthead h1 {
+  letter-spacing: -.01em;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.masthead p {
+  color: var(--ink-3);
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.nav {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 24px;
+  display: flex;
+}
+
+.nav a {
+  color: var(--ink-2);
+  border: 1px solid #0000;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px 20px;
+}
+
+.card h2 {
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  color: var(--ink-2);
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.card .sub {
+  color: var(--ink-3);
+  margin: 0 0 16px;
+  font-size: 12.5px;
+}
+
+.grid {
+  gap: 16px;
+  display: grid;
+}
+
+.grid.kpis {
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+}
+
+.grid.two {
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.stack > * + * {
+  margin-top: 16px;
+}
+
+.kpi-label {
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.kpi-value {
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 7px;
+  font-size: 27px;
+  font-weight: 660;
+}
+
+.kpi-value .unit {
+  color: var(--ink-3);
+  margin-left: 2px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.kpi-note {
+  color: var(--ink-3);
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.kpi-note.good {
+  color: var(--good);
+}
+
+.kpi-note.warn {
+  color: var(--warn);
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.pill.open {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.on_hold {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.closed {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+.pill.hired {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.pill.rejected {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.pill.withdrawn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.inprogress {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.unknown {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+thead th {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  padding: 0 12px 9px 0;
+  font-size: 11.5px;
+  font-weight: 620;
+}
+
+tbody td {
+  vertical-align: top;
+  border-bottom: 1px solid #f0f2f4;
+  padding: 9px 12px 9px 0;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding-right: 16px;
+}
+
+.mono {
+  color: var(--ink-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.delta {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta.good {
+  color: var(--good);
+}
+
+.delta.warn {
+  color: var(--warn);
+}
+
+.badge {
+  letter-spacing: .02em;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge.quiet {
+  color: var(--ink-3);
+  background: #f0f2f5;
+}
+
+.caveat {
+  border-left: 3px solid var(--border);
+  color: var(--ink-2);
+  background: #fbfcfd;
+  border-radius: 0 5px 5px 0;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+
+.caveat strong {
+  color: var(--ink);
+}
+
+.truncate {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+}
+
+.funnel-row {
+  grid-template-columns: 116px 1fr 128px;
+  align-items: center;
+  gap: 12px;
+  display: grid;
+}
+
+.funnel-row + .funnel-row {
+  margin-top: 9px;
+}
+
+.funnel-label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.funnel-track {
+  background: #f0f2f5;
+  border-radius: 5px;
+  height: 26px;
+  overflow: hidden;
+}
+
+.funnel-fill {
+  background: var(--accent);
+  border-radius: 5px;
+  height: 100%;
+}
+
+.funnel-fill.terminal {
+  background: var(--good);
+}
+
+.funnel-meta {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 12px;
+}
+
+.funnel-meta strong {
+  font-weight: 620;
+}
+
+.legend {
+  color: var(--ink-2);
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 12px;
+  display: flex;
+}
+
+.legend span {
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+
+.swatch {
+  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+.note {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid #f0dfb8;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: 12.5px;
+}
+
+.note strong {
+  font-weight: 640;
+}
+
+.note a {
+  text-decoration: underline;
+}
+
+.note.ok {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: #bfe0cd;
+}
+
+.note.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: #f2c9c4;
+}
+
+.note.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: #f0dfb8;
+}
+
+.upload-row input[type="file"] {
+  cursor: pointer;
+  background: #fbfcfd;
+  border: 1px dashed #c6ccd4;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 440px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+
+.upload-row input[type="file"]:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn {
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background .12s, border-color .12s;
+  display: inline-flex;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f4f6f8;
+  border-color: #b6bec7;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #24496e;
+  border-color: #24496e;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+code {
+  background: #f0f2f5;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.chart-wrap {
+  width: 100%;
+  height: 260px;
+}
+
+.diff-table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.diff-table th, .diff-table td {
+  text-align: right;
+  border-bottom: 1px solid #eceef1;
+  padding: 4px 8px;
+}
+
+.diff-table thead th {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.diff-table tbody th {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.diff-table thead th:first-child, .diff-table tbody th:first-child {
+  text-align: left;
+}
+
+.diff-table tr:last-child th, .diff-table tr:last-child td {
+  border-bottom: 0;
+}
+
+tr.partial td, tr.partial th {
+  background: var(--warn-soft);
+}
+
+tr.current td, tr.current th {
+  background: var(--accent-soft);
+}
+
+tr.current.partial td, tr.current.partial th {
+  background: var(--warn-soft);
+}
+
+tr.future td, tr.future th {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.seg {
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.seg a {
+  color: var(--ink);
+  background: #fff;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.seg a + a {
+  border-left: 1px solid #ccd2d9;
+}
+
+.seg a.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .funnel-row {
+    grid-template-columns: 84px 1fr 96px;
+  }
+
+  .shell {
+    padding: 0 14px 48px;
+  }
+}
+
+/*# sourceMappingURL=src_app_globals_162hn9o.css.map*/
+</style><title>Recruitment Dashboard</title><meta name="description" content="Hiring funnel analytics"/></head><body><div hidden=""><!--$--><!--/$--></div><div class="shell"><header class="masthead"><div><h1>Recruitment Dashboard</h1><p>Hiring funnel analytics · onboarded = started · Hong Kong time</p></div></header><nav class="nav"><a href="index.html">Overview</a><a href="funnel.html">Funnel</a><a href="pipeline.html">Pipeline</a><a href="requisitions.html">Requisitions</a><a href="sources.html">Sources</a><a href="insights.html">Insights</a><a href="data.html">Data</a></nav><main><div class="stack"><div class="grid kpis"><div class="card"><div class="kpi-label">Open requisitions</div><div class="kpi-value">12</div><div class="kpi-note">18 total · 22 planned</div></div><div class="card"><div class="kpi-label">Applications</div><div class="kpi-value">508</div><div class="kpi-note">120 still in pipeline</div></div><div class="card"><div class="kpi-label">Onboarded</div><div class="kpi-value">29</div><div class="kpi-note">16 confirmed started</div></div><div class="card"><div class="kpi-label">Onboarding rate</div><div class="kpi-value">78.4<span class="unit">%</span></div><div class="kpi-note">37 final interviews</div></div><div class="card"><div class="kpi-label">Median time to hire</div><div class="kpi-value">35d</div><div class="kpi-note">27d – 45d middle 50%</div></div><div class="card"><div class="kpi-label">Stuck over 21 days</div><div class="kpi-value">120</div><div class="kpi-note warn">slowest stage: Interview (11d)</div></div></div><div class="note"><strong>Onboarded ≠ people started.</strong> <!-- -->29<!-- --> candidates reached the onboarding stage but only <!-- -->16<!-- --> have a confirmed start date. The gap is the notice period. Use onboarded for funnel performance and confirmed starts for headcount reporting.</div><div class="grid two"><section class="card"><h2>Hiring funnel</h2><p class="sub">Largest drop-off: Final interview, 29.4% of the previous stage survives</p><div><div class="funnel-row"><div class="funnel-label">Applied</div><div class="funnel-track"><div class="funnel-fill" style="width:100%;background:#9fb4c9"></div></div><div class="funnel-meta"><strong>508</strong> · <!-- -->100<!-- -->%</div></div><div class="funnel-row"><div class="funnel-label">Screening</div><div class="funnel-track"><div class="funnel-fill" style="width:53.937007874015755%;background:#7d9cba"></div></div><div class="funnel-meta"><strong>274</strong> · <!-- -->53.9<!-- -->%</div></div><div class="funnel-row"><div class="funnel-label">Interview</div><div class="funnel-track"><div class="funnel-fill" style="width:24.803149606299215%;background:#5a80a8"></div></div><div class="funnel-meta"><strong>126</strong> · <!-- -->24.8<!-- -->%</div></div><div class="funnel-row"><div class="funnel-label">Final interview</div><div class="funnel-track"><div class="funnel-fill" style="width:7.283464566929133%;background:#3a6797"></div></div><div class="funnel-meta"><strong>37</strong> · <!-- -->7.3<!-- -->%</div></div><div class="funnel-row"><div class="funnel-label">Onboarded</div><div class="funnel-track"><div class="funnel-fill terminal" style="width:5.708661417322835%;background:#1f7a4d"></div></div><div class="funnel-meta"><strong>29</strong> · <!-- -->5.7<!-- -->%</div></div></div></section><section class="card"><h2>Time in stage</h2><p class="sub">Median days. Completed stages only — candidates still in a stage are excluded.</p><table><thead><tr><th>Stage</th><th class="num">Samples</th><th class="num">p25</th><th class="num">Median</th><th class="num">p75</th><th class="num">Mean</th></tr></thead><tbody><tr><td>Applied</td><td class="num muted">274</td><td class="num muted">2d</td><td class="num"><strong>5d</strong></td><td class="num muted">9d</td><td class="num muted">7d</td></tr><tr><td>Screening</td><td class="num muted">126</td><td class="num muted">4d</td><td class="num"><strong>7d</strong></td><td class="num muted">11d</td><td class="num muted">9d</td></tr><tr><td>Interview</td><td class="num muted">37</td><td class="num muted">7d</td><td class="num"><strong>11d</strong></td><td class="num muted">14d</td><td class="num muted">12d</td></tr><tr><td>Final interview</td><td class="num muted">29</td><td class="num muted">3d</td><td class="num"><strong>6d</strong></td><td class="num muted">9d</td><td class="num muted">7d</td></tr></tbody></table></section></div><div class="grid two"><section class="card"><h2>Headcount vs plan</h2><p class="sub">By department. Gap is planned headcount minus onboarded.</p><table><thead><tr><th>Department</th><th class="num">Open</th><th class="num">Planned</th><th class="num">Accepted</th><th class="num">Started</th><th class="num">Gap</th></tr></thead><tbody><tr><td>Engineering</td><td class="num muted">5</td><td class="num">9</td><td class="num">8</td><td class="num">2</td><td class="num"><strong>1</strong></td></tr><tr><td>Operations</td><td class="num muted">3</td><td class="num">4</td><td class="num">7</td><td class="num">4</td><td class="num">—</td></tr><tr><td>Product</td><td class="num muted">2</td><td class="num">3</td><td class="num">4</td><td class="num">2</td><td class="num">—</td></tr><tr><td>Sales</td><td class="num muted">2</td><td class="num">6</td><td class="num">10</td><td class="num">8</td><td class="num">—</td></tr></tbody></table></section><section class="card"><h2>Why candidates are rejected</h2><p class="sub">Required at ingest — this table cannot be empty for a meaningful funnel.</p><table><thead><tr><th>Reason</th><th class="num">Count</th><th class="num">Share</th></tr></thead><tbody><tr><td>failed technical screen</td><td class="num">31</td><td class="num muted">11.3%</td></tr><tr><td>lacked domain experience</td><td class="num">31</td><td class="num muted">11.3%</td></tr><tr><td>not available in notice period</td><td class="num">30</td><td class="num muted">10.9%</td></tr><tr><td>weak system design</td><td class="num">29</td><td class="num muted">10.6%</td></tr><tr><td>counter-offered elsewhere</td><td class="num">29</td><td class="num muted">10.6%</td></tr><tr><td>candidate withdrew</td><td class="num">28</td><td class="num muted">10.2%</td></tr><tr><td>language proficiency</td><td class="num">26</td><td class="num muted">9.5%</td></tr><tr><td>role filled internally</td><td class="num">24</td><td class="num muted">8.8%</td></tr><tr><td>compensation expectations</td><td class="num">24</td><td class="num muted">8.8%</td></tr><tr><td>skills mismatch</td><td class="num">22</td><td class="num muted">8.0%</td></tr></tbody></table></section></div><section class="card"><h2>Requisition health</h2><p class="sub">Open roles first. Time to first hire counts from the day the role opened to the first onboarding.</p><table><thead><tr><th>Role</th><th>Dept</th><th>Status</th><th class="num">Applied</th><th class="num">To interview</th><th class="num">Hires</th><th class="num">Days to first hire</th></tr></thead><tbody><tr><td><div>Frontend Engineer</div><div class="mono">REQ-2026-0016</div></td><td class="muted">Engineering</td><td><span class="pill open">open</span></td><td class="num">15</td><td class="num muted">20.0%</td><td class="num">0</td><td class="num muted">—</td></tr><tr><td><div>Mobile Engineer</div><div class="mono">REQ-2026-0018</div></td><td class="muted">Engineering</td><td><span class="pill open">open</span></td><td class="num">19</td><td class="num muted">26.3%</td><td class="num">2<!-- --> / 2</td><td class="num muted">45d</td></tr><tr><td><div>Account Executive</div><div class="mono">REQ-2026-0017</div></td><td class="muted">Sales</td><td><span class="pill open">open</span></td><td class="num">29</td><td class="num muted">37.9%</td><td class="num">2</td><td class="num muted">55d</td></tr><tr><td><div>DevOps Engineer</div><div class="mono">REQ-2026-0015</div></td><td class="muted">Engineering</td><td><span class="pill open">open</span></td><td class="num">34</td><td class="num muted">23.5%</td><td class="num">1</td><td class="num muted">82d</td></tr><tr><td><div>Finance Manager</div><div class="mono">REQ-2026-0013</div></td><td class="muted">Operations</td><td><span class="pill open">open</span></td><td class="num">30</td><td class="num muted">23.3%</td><td class="num">3</td><td class="num muted">43d</td></tr><tr><td><div>Backend Engineer</div><div class="mono">REQ-2026-0014</div></td><td class="muted">Engineering</td><td><span class="pill open">open</span></td><td class="num">17</td><td class="num muted">41.2%</td><td class="num">1</td><td class="num muted">53d</td></tr><tr><td><div>Frontend Engineer</div><div class="mono">REQ-2026-0012</div></td><td class="muted">Engineering</td><td><span class="pill open">open</span></td><td class="num">23</td><td class="num muted">21.7%</td><td class="num">2<!-- --> / 2</td><td class="num muted">59d</td></tr><tr><td><div>Product Designer</div><div class="mono">REQ-2026-0011</div></td><td class="muted">Product</td><td><span class="pill open">open</span></td><td class="num">16</td><td class="num muted">37.5%</td><td class="num">2</td><td class="num muted">83d</td></tr></tbody></table></section><section class="card"><h2>Data provenance</h2><p class="sub">Every upload is archived, so past states stay auditable.</p><table><thead><tr><th>File</th><th class="num">Requisitions</th><th class="num">Applications</th><th>Ingested</th></tr></thead><tbody><tr><td class="mono">seed.ts (synthetic)</td><td class="num muted">18</td><td class="num muted">508</td><td class="muted">2026-10-19 11:20</td></tr></tbody></table></section></div><!--$--><!--/$--></main></div></body></html>
