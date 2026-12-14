@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>
+/* [project]/src/app/globals.css [app-client] (css) */
+:root {
+  --bg: #f6f7f9;
+  --panel: #fff;
+  --border: #e3e6ea;
+  --ink: #16191d;
+  --ink-2: #5b6472;
+  --ink-3: #8b95a3;
+  --accent: #2f5d8a;
+  --accent-soft: #eaf1f8;
+  --good: #1f7a4d;
+  --good-soft: #e6f4ec;
+  --warn: #9a6212;
+  --warn-soft: #fdf3e0;
+  --bad: #a33227;
+  --bad-soft: #fbecea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, PingFang HK, Microsoft JhengHei, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.masthead {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 28px 0 18px;
+  display: flex;
+}
+
+.masthead h1 {
+  letter-spacing: -.01em;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.masthead p {
+  color: var(--ink-3);
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.nav {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 24px;
+  display: flex;
+}
+
+.nav a {
+  color: var(--ink-2);
+  border: 1px solid #0000;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px 20px;
+}
+
+.card h2 {
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  color: var(--ink-2);
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.card .sub {
+  color: var(--ink-3);
+  margin: 0 0 16px;
+  font-size: 12.5px;
+}
+
+.grid {
+  gap: 16px;
+  display: grid;
+}
+
+.grid.kpis {
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+}
+
+.grid.two {
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.stack > * + * {
+  margin-top: 16px;
+}
+
+.kpi-label {
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.kpi-value {
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 7px;
+  font-size: 27px;
+  font-weight: 660;
+}
+
+.kpi-value .unit {
+  color: var(--ink-3);
+  margin-left: 2px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.kpi-note {
+  color: var(--ink-3);
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.kpi-note.good {
+  color: var(--good);
+}
+
+.kpi-note.warn {
+  color: var(--warn);
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.pill.open {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.on_hold {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.closed {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+.pill.hired {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.pill.rejected {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.pill.withdrawn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.inprogress {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.unknown {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+thead th {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  padding: 0 12px 9px 0;
+  font-size: 11.5px;
+  font-weight: 620;
+}
+
+tbody td {
+  vertical-align: top;
+  border-bottom: 1px solid #f0f2f4;
+  padding: 9px 12px 9px 0;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding-right: 16px;
+}
+
+.mono {
+  color: var(--ink-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.delta {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta.good {
+  color: var(--good);
+}
+
+.delta.warn {
+  color: var(--warn);
+}
+
+.badge {
+  letter-spacing: .02em;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge.quiet {
+  color: var(--ink-3);
+  background: #f0f2f5;
+}
+
+.caveat {
+  border-left: 3px solid var(--border);
+  color: var(--ink-2);
+  background: #fbfcfd;
+  border-radius: 0 5px 5px 0;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+
+.caveat strong {
+  color: var(--ink);
+}
+
+.truncate {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+}
+
+.funnel-row {
+  grid-template-columns: 116px 1fr 128px;
+  align-items: center;
+  gap: 12px;
+  display: grid;
+}
+
+.funnel-row + .funnel-row {
+  margin-top: 9px;
+}
+
+.funnel-label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.funnel-track {
+  background: #f0f2f5;
+  border-radius: 5px;
+  height: 26px;
+  overflow: hidden;
+}
+
+.funnel-fill {
+  background: var(--accent);
+  border-radius: 5px;
+  height: 100%;
+}
+
+.funnel-fill.terminal {
+  background: var(--good);
+}
+
+.funnel-meta {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 12px;
+}
+
+.funnel-meta strong {
+  font-weight: 620;
+}
+
+.legend {
+  color: var(--ink-2);
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 12px;
+  display: flex;
+}
+
+.legend span {
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+
+.swatch {
+  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+.note {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid #f0dfb8;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: 12.5px;
+}
+
+.note strong {
+  font-weight: 640;
+}
+
+.note a {
+  text-decoration: underline;
+}
+
+.note.ok {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: #bfe0cd;
+}
+
+.note.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: #f2c9c4;
+}
+
+.note.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: #f0dfb8;
+}
+
+.upload-row input[type="file"] {
+  cursor: pointer;
+  background: #fbfcfd;
+  border: 1px dashed #c6ccd4;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 440px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+
+.upload-row input[type="file"]:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn {
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background .12s, border-color .12s;
+  display: inline-flex;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f4f6f8;
+  border-color: #b6bec7;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #24496e;
+  border-color: #24496e;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+code {
+  background: #f0f2f5;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.chart-wrap {
+  width: 100%;
+  height: 260px;
+}
+
+.diff-table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.diff-table th, .diff-table td {
+  text-align: right;
+  border-bottom: 1px solid #eceef1;
+  padding: 4px 8px;
+}
+
+.diff-table thead th {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.diff-table tbody th {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.diff-table thead th:first-child, .diff-table tbody th:first-child {
+  text-align: left;
+}
+
+.diff-table tr:last-child th, .diff-table tr:last-child td {
+  border-bottom: 0;
+}
+
+tr.partial td, tr.partial th {
+  background: var(--warn-soft);
+}
+
+tr.current td, tr.current th {
+  background: var(--accent-soft);
+}
+
+tr.current.partial td, tr.current.partial th {
+  background: var(--warn-soft);
+}
+
+tr.future td, tr.future th {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.seg {
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.seg a {
+  color: var(--ink);
+  background: #fff;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.seg a + a {
+  border-left: 1px solid #ccd2d9;
+}
+
+.seg a.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .funnel-row {
+    grid-template-columns: 84px 1fr 96px;
+  }
+
+  .shell {
+    padding: 0 14px 48px;
+  }
+}
+
+/*# sourceMappingURL=src_app_globals_162hn9o.css.map*/
+</style><title>Recruitment Dashboard</title><meta name="description" content="Hiring funnel analytics"/></head><body><div hidden=""><!--$--><!--/$--></div><div class="shell"><header class="masthead"><div><h1>Recruitment Dashboard</h1><p>Hiring funnel analytics · onboarded = started · Hong Kong time</p></div></header><nav class="nav"><a href="index.html">Overview</a><a href="funnel.html">Funnel</a><a href="pipeline.html">Pipeline</a><a href="requisitions.html">Requisitions</a><a href="sources.html">Sources</a><a href="insights.html">Insights</a><a href="data.html">Data</a></nav><main><div class="stack"><div class="grid kpis"><div class="card"><div class="kpi-label">Worst stage conversion</div><div class="kpi-value">25%</div><div class="kpi-note warn">worst step: Interview to Final interview</div></div><div class="card"><div class="kpi-label">Slowest department to fill</div><div class="kpi-value">83d</div><div class="kpi-note warn">Product · forecast from 3 filled roles</div></div><div class="card"><div class="kpi-label">Declined after final interview</div><div class="kpi-value">4</div><div class="kpi-note">37 final interviews · 2 withdrawn</div></div><div class="card"><div class="kpi-label">Open roles</div><div class="kpi-value">12</div><div class="kpi-note warn">12 already past forecast</div></div></div><section class="card"><h2>This month vs last month</h2><p class="sub">Counted by when each thing happened, not by which role it belonged to.</p><div style="display:flex;justify-content:flex-end;margin-bottom:14px"><div class="seg"><a class="on" href="insights.html">Month</a><a class="" href="insights-quarter.html">Quarter</a></div></div><p class="caveat" style="margin-top:0"><strong>Dec 26<!-- --> is still in progress.</strong> <!-- -->It covers <!-- -->14<!-- --> of <!-- -->31<!-- --> days, so it is compared against a <!-- -->31<!-- -->-day<!-- --> month<!-- -->. A lower number here means fewer days elapsed, not a worse result.</p><div class="grid kpis"><div class="card"><div class="kpi-label">Positions opened</div><div class="kpi-value">0</div><div class="kpi-note">vs 0 · no change</div></div><div class="card"><div class="kpi-label">Offers given</div><div class="kpi-value">0</div><div class="kpi-note">vs 4 · −4 (-100%)</div></div><div class="card"><div class="kpi-label">Offers accepted</div><div class="kpi-value">0</div><div class="kpi-note">vs 5 · −5 (-100%)</div></div><div class="card"><div class="kpi-label">Applications</div><div class="kpi-value">0</div><div class="kpi-note">vs 8 · −8 (-100%)</div></div><div class="card"><div class="kpi-label">Hires started</div><div class="kpi-value">0</div><div class="kpi-note">vs 0 · no change</div></div><div class="card"><div class="kpi-label">Positions closed</div><div class="kpi-value">0</div><div class="kpi-note">vs 0 · no change</div></div></div><table style="margin-top:18px"><thead><tr><th>Period</th><th class="num">Positions opened</th><th class="num">Offers given</th><th class="num">Offers accepted</th><th class="num">Applications</th><th class="num">Hires started</th><th class="num">Positions closed</th><th class="num">Declined</th></tr></thead><tbody><tr class="current"><th scope="row">Dec 26<span class="badge quiet" style="margin-left:6px">in progress</span></th><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num">0<span class="delta warn"> <!-- -->−4</span></td><td class="num">0<span class="delta warn"> <!-- -->−5</span></td><td class="num">0<span class="delta warn"> <!-- -->−8</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Nov 26</th><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num">4<span class="delta warn"> <!-- -->−3</span></td><td class="num">5<span class="delta good"> <!-- -->+1</span></td><td class="num">8<span class="delta warn"> <!-- -->−41</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Oct 26</th><td class="num">0<span class="delta warn"> <!-- -->−3</span></td><td class="num">7<span class="delta muted"> <!-- -->flat</span></td><td class="num">4<span class="delta muted"> <!-- -->flat</span></td><td class="num">49<span class="delta warn"> <!-- -->−27</span></td><td class="num">0<span class="delta warn"> <!-- -->−7</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Sept 26</th><td class="num">3<span class="delta muted"> <!-- -->flat</span></td><td class="num">7<span class="delta good"> <!-- -->+1</span></td><td class="num">4<span class="delta warn"> <!-- -->−2</span></td><td class="num">76<span class="delta good"> <!-- -->+10</span></td><td class="num">7<span class="delta good"> <!-- -->+6</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Aug 26</th><td class="num">3<span class="delta muted"> <!-- -->flat</span></td><td class="num">6<span class="delta good"> <!-- -->+3</span></td><td class="num">6<span class="delta good"> <!-- -->+4</span></td><td class="num">66<span class="delta warn"> <!-- -->−9</span></td><td class="num">1<span class="delta warn"> <!-- -->−1</span></td><td class="num">0<span class="delta warn"> <!-- -->−2</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Jul 26</th><td class="num">3<span class="delta muted"> <!-- -->flat</span></td><td class="num">3<span class="delta muted"> <!-- -->flat</span></td><td class="num">2<span class="delta muted"> <!-- -->flat</span></td><td class="num">75<span class="delta warn"> <!-- -->−14</span></td><td class="num">2<span class="delta warn"> <!-- -->−2</span></td><td class="num">2<span class="delta good"> <!-- -->+1</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Jun 26</th><td class="num">3<span class="delta good"> <!-- -->+1</span></td><td class="num">3<span class="delta warn"> <!-- -->−1</span></td><td class="num">2<span class="delta warn"> <!-- -->−2</span></td><td class="num">89<span class="delta good"> <!-- -->+24</span></td><td class="num">4<span class="delta good"> <!-- -->+2</span></td><td class="num">1<span class="delta warn"> <!-- -->−1</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">May 26</th><td class="num">2<span class="delta muted"> <!-- -->flat</span></td><td class="num">4<span class="delta good"> <!-- -->+1</span></td><td class="num">4<span class="delta good"> <!-- -->+2</span></td><td class="num">65<span class="delta good"> <!-- -->+10</span></td><td class="num">2<span class="delta good"> <!-- -->+2</span></td><td class="num">2<span class="delta good"> <!-- -->+2</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Apr 26</th><td class="num">2<span class="delta muted"> <!-- -->flat</span></td><td class="num">3<span class="delta good"> <!-- -->+3</span></td><td class="num">2<span class="delta good"> <!-- -->+2</span></td><td class="num">55<span class="delta good"> <!-- -->+30</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num">0<span class="delta muted"> <!-- -->flat</span></td><td class="num muted">0</td></tr><tr class=""><th scope="row">Mar 26</th><td class="num">2<span class="muted"> ·</span></td><td class="num">0<span class="muted"> ·</span></td><td class="num">0<span class="muted"> ·</span></td><td class="num">25<span class="muted"> ·</span></td><td class="num">0<span class="muted"> ·</span></td><td class="num">0<span class="muted"> ·</span></td><td class="num muted">0</td></tr></tbody></table><p class="caveat" style="margin-top:14px"><strong>Different from the funnel page.</strong> These counts are grouped by the date the event happened, so a role opened in August that got an offer in October appears in October. The funnel groups by the month the<em> role opened</em>, so August gets re-scored whenever a late offer lands. Neither is wrong; they answer different questions, so this page will not match the funnel month for month.</p></section><section class="card"><h2>Where each department loses candidates</h2><p class="sub">Two different leaks. The biggest drop is usually the top of the funnel, which is just volume. The worst pass rate is the step worth fixing.</p><table><thead><tr><th>Department</th><th class="num">Applied</th><th class="num">Screening</th><th class="num">Interview</th><th class="num">Final interview</th><th class="num">Onboarded</th><th class="num">Applied to hired</th><th>Biggest drop</th><th class="num">Worst pass rate</th></tr></thead><tbody><tr><td>Sales</td><td class="num muted">154</td><td class="num muted">81</td><td class="num muted">40</td><td class="num muted">12</td><td class="num"><strong>10</strong></td><td class="num muted">6.5%</td><td class="muted">Applied to Screening<span class="muted"> · <!-- -->73<!-- --> lost (<!-- -->47%<!-- -->)</span></td><td class="num">30%<div class="muted" style="font-size:11.5px">Interview to Final interview</div></td></tr><tr><td>Engineering</td><td class="num muted">138</td><td class="num muted">72</td><td class="num muted">36</td><td class="num muted">12</td><td class="num"><strong>8</strong></td><td class="num muted">5.8%</td><td class="muted">Applied to Screening<span class="muted"> · <!-- -->66<!-- --> lost (<!-- -->48%<!-- -->)</span></td><td class="num">33%<div class="muted" style="font-size:11.5px">Interview to Final interview</div></td></tr><tr><td>Operations</td><td class="num muted">131</td><td class="num muted">70</td><td class="num muted">26</td><td class="num muted">7</td><td class="num"><strong>7</strong></td><td class="num muted">5.3%</td><td class="muted">Applied to Screening<span class="muted"> · <!-- -->61<!-- --> lost (<!-- -->47%<!-- -->)</span></td><td class="num">27%<div class="muted" style="font-size:11.5px">Interview to Final interview</div></td></tr><tr><td>Product</td><td class="num muted">85</td><td class="num muted">51</td><td class="num muted">24</td><td class="num muted">6</td><td class="num"><strong>4</strong></td><td class="num muted">4.7%</td><td class="muted">Applied to Screening<span class="muted"> · <!-- -->34<!-- --> lost (<!-- -->40%<!-- -->)</span></td><td class="num">25%<div class="muted" style="font-size:11.5px">Interview to Final interview</div></td></tr></tbody></table><p class="caveat"><strong>Read this first:</strong> every department loses the most people at<!-- --> <!-- -->interview to final interview<!-- -->, passing only <!-- -->25%<!-- --> of who reaches it. That step, not the top of the funnel, is where the volume is actually lost.</p></section><section class="card"><h2>Time to fill, and what to expect next</h2><p class="sub">Median days from requisition opened to first onboarding. The forecast is the more recent half of each department&#x27;s filled roles; the trend compares it against the older half.</p><table><thead><tr><th>Department</th><th class="num">Filled roles</th><th class="num">Median (all)</th><th class="num">Older half</th><th class="num">Recent half</th><th class="num">Trend</th><th class="num">Forecast</th><th class="num">Open roles</th></tr></thead><tbody><tr><td>Product</td><td class="num muted">3</td><td class="num muted">59d</td><td class="num muted">47d</td><td class="num muted">83d</td><td class="num delta warn">+36d slower</td><td class="num"><strong>83d</strong></td><td class="num muted">2</td></tr><tr><td>Engineering</td><td class="num muted">5</td><td class="num muted">56d</td><td class="num muted">56d</td><td class="num muted">64d</td><td class="num delta warn">+8d slower</td><td class="num"><strong>64d</strong></td><td class="num muted">5</td></tr><tr><td>Sales</td><td class="num muted">5</td><td class="num muted">55d</td><td class="num muted">46d</td><td class="num muted">61d</td><td class="num delta warn">+15d slower</td><td class="num"><strong>61d</strong></td><td class="num muted">2</td></tr><tr><td>Operations</td><td class="num muted">3</td><td class="num muted">36d</td><td class="num muted">36d</td><td class="num muted">43d</td><td class="num delta warn">+7d slower</td><td class="num"><strong>43d</strong></td><td class="num muted">3</td></tr></tbody></table><p class="caveat">The gap between <strong>Operations</strong> (<!-- -->43d<!-- -->) and <strong>Product</strong> (<!-- -->83d<!-- -->) is the planning number that matters: it is how much earlier to open the slow pipeline. Treat each forecast as directional — they rest on<!-- --> <!-- -->16<!-- --> filled requisitions in total.</p></section><section class="card"><h2>Open roles against their forecast</h2><p class="sub">Days to expected fill uses the department forecast measured from the day the role opened. A role at zero is already past it.</p><table><thead><tr><th>Role</th><th>Department</th><th>Hiring manager</th><th class="num">Days open</th><th class="num">Applicants</th><th class="num">Final interviews</th><th class="num">Onboarded</th><th class="num">Forecast</th><th class="num">Expected fill</th></tr></thead><tbody><tr><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">Hector Cheung</td><td class="num muted">266</td><td class="num muted">37</td><td class="num muted">2</td><td class="num">2</td><td class="num muted">43d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Data Analyst</td><td class="muted">Product</td><td class="muted">Xavier Cheung</td><td class="num muted">202</td><td class="num muted">30</td><td class="num muted">1</td><td class="num">1</td><td class="num muted">83d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">Zachary Ho</td><td class="num muted">189</td><td class="num muted">30</td><td class="num muted">1</td><td class="num">1</td><td class="num muted">61d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Wendy Chow</td><td class="num muted">160</td><td class="num muted">31</td><td class="num muted">0</td><td class="num">0</td><td class="num muted">43d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Product Designer</td><td class="muted">Product</td><td class="muted">Brian Lee</td><td class="num muted">151</td><td class="num muted">16</td><td class="num muted">3</td><td class="num">2</td><td class="num muted">83d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Frontend Engineer</td><td class="muted">Engineering</td><td class="muted">Zachary Lee</td><td class="num muted">147</td><td class="num muted">23</td><td class="num muted">4</td><td class="num">2</td><td class="num muted">64d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Backend Engineer</td><td class="muted">Engineering</td><td class="muted">Ivy Ho</td><td class="num muted">131</td><td class="num muted">17</td><td class="num muted">1</td><td class="num">1</td><td class="num muted">64d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Jason Lam</td><td class="num muted">117</td><td class="num muted">30</td><td class="num muted">3</td><td class="num">3</td><td class="num muted">43d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Wendy Chow</td><td class="num muted">110</td><td class="num muted">34</td><td class="num muted">3</td><td class="num">1</td><td class="num muted">64d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Carmen Chow</td><td class="num muted">102</td><td class="num muted">29</td><td class="num muted">2</td><td class="num">2</td><td class="num muted">61d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Mobile Engineer</td><td class="muted">Engineering</td><td class="muted">Mandy Au</td><td class="num muted">87</td><td class="num muted">19</td><td class="num muted">2</td><td class="num">2</td><td class="num muted">64d</td><td class="num"><span class="badge">past forecast</span></td></tr><tr><td class="truncate">Frontend Engineer</td><td class="muted">Engineering</td><td class="muted">Una Wong</td><td class="num muted">83</td><td class="num muted">15</td><td class="num muted">0</td><td class="num">0</td><td class="num muted">64d</td><td class="num"><span class="badge">past forecast</span></td></tr></tbody></table></section><section class="card"><h2>Cost per hire over time</h2><p class="sub">Spend is per channel per month. A hire is counted in the month the candidate was onboarded, so a month is never charged for a hire that happened later.</p><div style="margin-bottom:22px"><div class="funnel-row"><div class="funnel-label">LinkedIn<!-- --> · <!-- -->Apr 26</div><div class="funnel-track"><div class="funnel-fill" style="width:10.8310127509893%"></div></div><div class="funnel-meta"><strong>5,173</strong> · <!-- -->1<!-- --> <!-- -->hire</div></div><div class="funnel-row"><div class="funnel-label">LinkedIn<!-- --> · <!-- -->May 26</div><div class="funnel-track"><div class="funnel-fill" style="width:10.242666610833107%"></div></div><div class="funnel-meta"><strong>4,892</strong> · <!-- -->1<!-- --> <!-- -->hire</div></div><div class="funnel-row"><div class="funnel-label">Agency<!-- --> · <!-- -->Jul 26</div><div class="funnel-track"><div class="funnel-fill" style="width:100%"></div></div><div class="funnel-meta"><strong>47,761</strong> · <!-- -->1<!-- --> <!-- -->hire</div></div><div class="funnel-row"><div class="funnel-label">LinkedIn<!-- --> · <!-- -->Jul 26</div><div class="funnel-track"><div class="funnel-fill" style="width:14.285714285714285%"></div></div><div class="funnel-meta"><strong>6,823</strong> · <!-- -->1<!-- --> <!-- -->hire</div></div><div class="funnel-row"><div class="funnel-label">LinkedIn<!-- --> · <!-- -->Aug 26</div><div class="funnel-track"><div class="funnel-fill" style="width:2.248696635330081%"></div></div><div class="funnel-meta"><strong>1,074</strong> · <!-- -->5<!-- --> <!-- -->hires</div></div></div><table><thead><tr><th>Month</th><th>Channel</th><th class="num">Spend</th><th class="num">Onboarded</th><th class="num">Cost per hire</th></tr></thead><tbody><tr><td class="muted">Mar 26</td><td>Agency</td><td class="num muted">46,715</td><td class="num">0</td><td class="num"><span class="muted">no hires</span></td></tr><tr><td class="muted">Mar 26</td><td>LinkedIn</td><td class="num muted">5,678</td><td class="num">0</td><td class="num"><span class="muted">no hires</span></td></tr><tr><td class="muted">Apr 26</td><td>Agency</td><td class="num muted">53,743</td><td class="num">0</td><td class="num"><span class="muted">no hires</span></td></tr><tr><td class="muted">Apr 26</td><td>LinkedIn</td><td class="num muted">5,173</td><td class="num">1</td><td class="num"><strong>5,173</strong></td></tr><tr><td class="muted">May 26</td><td>Agency</td><td class="num muted">42,435</td><td class="num">0</td><td class="num"><span class="muted">no hires</span></td></tr><tr><td class="muted">May 26</td><td>LinkedIn</td><td class="num muted">4,892</td><td class="num">1</td><td class="num"><strong>4,892</strong></td></tr><tr><td class="muted">Jun 26</td><td>Agency</td><td class="num muted">52,411</td><td class="num">0</td><td class="num"><span class="muted">no hires</span></td></tr><tr><td class="muted">Jun 26</td><td>LinkedIn</td><td class="num muted">6,975</td><td class="num">0</td><td class="num"><span class="muted">no hires</span></td></tr><tr><td class="muted">Jul 26</td><td>Agency</td><td class="num muted">47,761</td><td class="num">1</td><td class="num"><strong>47,761</strong></td></tr><tr><td class="muted">Jul 26</td><td>LinkedIn</td><td class="num muted">6,823</td><td class="num">1</td><td class="num"><strong>6,823</strong></td></tr><tr><td class="muted">Aug 26</td><td>Agency</td><td class="num muted">50,347</td><td class="num">0</td><td class="num"><span class="muted">no hires</span></td></tr><tr><td class="muted">Aug 26</td><td>LinkedIn</td><td class="num muted">5,368</td><td class="num">5</td><td class="num"><strong>1,074</strong></td></tr></tbody></table><p class="caveat">Months with spend but no hires are the interesting ones —<!-- --> <!-- -->7<!-- --> of<!-- --> <!-- -->12<!-- --> channel-months<!-- --> in Mar 26 to Aug 26<!-- -->. Only channels with recorded spend appear here; a channel with no spend row has unknown cost, not zero cost, so including it would understate cost per hire.</p></section><section class="card"><h2>What happens after the final interview</h2><p class="sub">Grouped by the month the final interview happened, so a cohort that is still being decided is not retroactively reshaped. Candidates still pending are counted separately from declines.</p><table><thead><tr><th>Final interview month</th><th class="num">Reached</th><th class="num">Onboarded</th><th class="num">Declined</th><th class="num">Withdrawn</th><th class="num">Pending</th><th class="num">Onboarding</th></tr></thead><tbody><tr><td class="muted">Apr 26</td><td class="num muted">3</td><td class="num">3</td><td class="num"><span class="muted">0</span></td><td class="num muted">0</td><td class="num muted">0</td><td class="num muted">100%</td></tr><tr><td class="muted">May 26</td><td class="num muted">4</td><td class="num">3</td><td class="num"><span class="muted">0</span></td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">75%</td></tr><tr><td class="muted">Jun 26</td><td class="num muted">3</td><td class="num">2</td><td class="num"><strong>1</strong></td><td class="num muted">0</td><td class="num muted">0</td><td class="num muted">67%</td></tr><tr><td class="muted">Jul 26</td><td class="num muted">3</td><td class="num">3</td><td class="num"><span class="muted">0</span></td><td class="num muted">0</td><td class="num muted">0</td><td class="num muted">100%</td></tr><tr><td class="muted">Aug 26</td><td class="num muted">6</td><td class="num">5</td><td class="num"><span class="muted">0</span></td><td class="num muted">0</td><td class="num muted">1</td><td class="num muted">83%</td></tr><tr><td class="muted">Sept 26</td><td class="num muted">7</td><td class="num">4</td><td class="num"><strong>2</strong></td><td class="num muted">0</td><td class="num muted">1</td><td class="num muted">57%</td></tr><tr><td class="muted">Oct 26</td><td class="num muted">7</td><td class="num">6</td><td class="num"><span class="muted">0</span></td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">86%</td></tr><tr><td class="muted">Nov 26</td><td class="num muted">4</td><td class="num">3</td><td class="num"><strong>1</strong></td><td class="num muted">0</td><td class="num muted">0</td><td class="num muted">75%</td></tr></tbody></table><div class="grid two" style="margin-top:22px"><div><h3 style="font-size:13px;margin:0 0 10px">By department</h3><table><thead><tr><th>Department</th><th class="num">Final interviews</th><th class="num">Declined</th><th class="num">Withdrawn</th><th class="num">Onboarding</th></tr></thead><tbody><tr><td>Engineering</td><td class="num muted">12</td><td class="num"><strong>2</strong></td><td class="num muted">1</td><td class="num muted">67%</td></tr><tr><td>Sales</td><td class="num muted">12</td><td class="num"><strong>1</strong></td><td class="num muted">1</td><td class="num muted">83%</td></tr><tr><td>Product</td><td class="num muted">6</td><td class="num"><strong>1</strong></td><td class="num muted">0</td><td class="num muted">67%</td></tr><tr><td>Operations</td><td class="num muted">7</td><td class="num"><span class="muted">0</span></td><td class="num muted">0</td><td class="num muted">100%</td></tr></tbody></table></div><div><h3 style="font-size:13px;margin:0 0 10px">Why candidates declined after the final interview</h3><div class="funnel-row"><div class="funnel-label" style="width:200px">not available in notice period</div><div class="funnel-track"><div class="funnel-fill" style="width:100%;background:var(--warn)"></div></div><div class="funnel-meta"><strong>2</strong></div></div><div class="funnel-row"><div class="funnel-label" style="width:200px">candidate withdrew</div><div class="funnel-track"><div class="funnel-fill" style="width:50%;background:var(--warn)"></div></div><div class="funnel-meta"><strong>1</strong></div></div><div class="funnel-row"><div class="funnel-label" style="width:200px">counter-offered elsewhere</div><div class="funnel-track"><div class="funnel-fill" style="width:50%;background:var(--warn)"></div></div><div class="funnel-meta"><strong>1</strong></div></div><p class="caveat">Restricted to candidates who reached the final interview. Company-wide rejection reasons are mostly failed screens, which are a different problem.</p></div></div></section><section class="card"><h2>Hiring managers</h2><p class="sub">Ownership is the unit people are judged on. Hires here are onboarded, so this lines up with the funnel rather than with payroll.</p><table><thead><tr><th>Hiring manager</th><th class="num">Roles</th><th class="num">Open</th><th class="num">Planned</th><th class="num">Applicants</th><th class="num">Final interviews</th><th class="num">Onboarded</th><th class="num">Onboarding</th><th class="num">Median fill</th></tr></thead><tbody><tr><td>Karen Chan</td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">64</td><td class="num muted">32</td><td class="num muted">4</td><td class="num"><strong>3</strong></td><td class="num muted">75%</td><td class="num muted">34d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Jason Lam</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">30</td><td class="num muted">30</td><td class="num muted">3</td><td class="num"><strong>3</strong></td><td class="num muted">100%</td><td class="num muted">43d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Hector Cheung</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">37</td><td class="num muted">37</td><td class="num muted">2</td><td class="num"><strong>2</strong></td><td class="num muted">100%</td><td class="num muted">36d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Queenie Au</td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">34</td><td class="num muted">34</td><td class="num muted">2</td><td class="num"><strong>2</strong></td><td class="num muted">100%</td><td class="num muted">46d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Lau Mak</td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">33</td><td class="num muted">33</td><td class="num muted">2</td><td class="num"><strong>2</strong></td><td class="num muted">100%</td><td class="num muted">36d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Priscilla Chow</td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">60</td><td class="num muted">30</td><td class="num muted">2</td><td class="num"><strong>2</strong></td><td class="num muted">100%</td><td class="num muted">56d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Grace Lee</td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">29</td><td class="num muted">29</td><td class="num muted">3</td><td class="num"><strong>2</strong></td><td class="num muted">67%</td><td class="num muted">67d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Carmen Chow</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">29</td><td class="num muted">29</td><td class="num muted">2</td><td class="num"><strong>2</strong></td><td class="num muted">100%</td><td class="num muted">55d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Zachary Lee</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">46</td><td class="num muted">23</td><td class="num muted">4</td><td class="num"><strong>2</strong></td><td class="num muted">50%</td><td class="num muted">59d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Mandy Au</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">38</td><td class="num muted">19</td><td class="num muted">2</td><td class="num"><strong>2</strong></td><td class="num muted">100%</td><td class="num muted">45d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Brian Lee</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">16</td><td class="num muted">16</td><td class="num muted">3</td><td class="num"><strong>2</strong></td><td class="num muted">67%</td><td class="num muted">83d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Wendy Chow</td><td class="num muted">2</td><td class="num muted">2</td><td class="num muted">65</td><td class="num muted">65</td><td class="num muted">3</td><td class="num"><strong>1</strong></td><td class="num muted">33%</td><td class="num muted">82d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Mandy Yip</td><td class="num muted">1</td><td class="num muted">0</td><td class="num muted">39</td><td class="num muted">39</td><td class="num muted">2</td><td class="num"><strong>1</strong></td><td class="num muted">50%</td><td class="num muted">59d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Xavier Cheung</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">30</td><td class="num muted">30</td><td class="num muted">1</td><td class="num"><strong>1</strong></td><td class="num muted">100%</td><td class="num muted">34d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Zachary Ho</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">30</td><td class="num muted">30</td><td class="num muted">1</td><td class="num"><strong>1</strong></td><td class="num muted">100%</td><td class="num muted">63d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Ivy Ho</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">17</td><td class="num muted">17</td><td class="num muted">1</td><td class="num"><strong>1</strong></td><td class="num muted">100%</td><td class="num muted">53d<div style="font-size:11.5px"><span class="badge quiet">n=<!-- -->1</span></div></td></tr><tr><td>Una Wong</td><td class="num muted">1</td><td class="num muted">1</td><td class="num muted">15</td><td class="num muted">15</td><td class="num muted">0</td><td class="num"><strong>0</strong></td><td class="num muted">—</td><td class="num muted"><span class="muted">not filled</span></td></tr></tbody></table><p class="caveat"><strong>Do not rank managers on these columns yet.</strong> Most own a single requisition, so a 100% onboarding rate can mean one candidate, not a track record. The rows are sorted by hires; the<!-- --> <!-- -->16<!-- --> single-role rows are not comparable to each other.</p></section><section class="card"><h2>How to read this page</h2><p class="sub" style="margin-bottom:12px">Every number here comes from a SQL view in <code>db/views.sql</code>, on the same definitions as the rest of the dashboard: hired means the candidate was onboarded, cohort months follow the requisition opening month, and dates are Hong Kong wall-clock time.</p><p class="sub" style="margin:0">Two limits are worth stating plainly. Spend is only recorded for some channels and some months, so cost per hire is unknown rather than zero elsewhere. And the whole dataset is <!-- -->4<!-- --> departments and<!-- --> <!-- -->18<!-- --> requisitions, so every figure is directional: treat ordering as a hint, not a ranking.</p></section></div><!--$--><!--/$--></main></div></body></html>

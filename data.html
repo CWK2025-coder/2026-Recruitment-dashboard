@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>
+/* [project]/src/app/globals.css [app-client] (css) */
+:root {
+  --bg: #f6f7f9;
+  --panel: #fff;
+  --border: #e3e6ea;
+  --ink: #16191d;
+  --ink-2: #5b6472;
+  --ink-3: #8b95a3;
+  --accent: #2f5d8a;
+  --accent-soft: #eaf1f8;
+  --good: #1f7a4d;
+  --good-soft: #e6f4ec;
+  --warn: #9a6212;
+  --warn-soft: #fdf3e0;
+  --bad: #a33227;
+  --bad-soft: #fbecea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, PingFang HK, Microsoft JhengHei, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.masthead {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 28px 0 18px;
+  display: flex;
+}
+
+.masthead h1 {
+  letter-spacing: -.01em;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.masthead p {
+  color: var(--ink-3);
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.nav {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 24px;
+  display: flex;
+}
+
+.nav a {
+  color: var(--ink-2);
+  border: 1px solid #0000;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px 20px;
+}
+
+.card h2 {
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  color: var(--ink-2);
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.card .sub {
+  color: var(--ink-3);
+  margin: 0 0 16px;
+  font-size: 12.5px;
+}
+
+.grid {
+  gap: 16px;
+  display: grid;
+}
+
+.grid.kpis {
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+}
+
+.grid.two {
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.stack > * + * {
+  margin-top: 16px;
+}
+
+.kpi-label {
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.kpi-value {
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 7px;
+  font-size: 27px;
+  font-weight: 660;
+}
+
+.kpi-value .unit {
+  color: var(--ink-3);
+  margin-left: 2px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.kpi-note {
+  color: var(--ink-3);
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.kpi-note.good {
+  color: var(--good);
+}
+
+.kpi-note.warn {
+  color: var(--warn);
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.pill.open {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.on_hold {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.closed {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+.pill.hired {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.pill.rejected {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.pill.withdrawn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.inprogress {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.unknown {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+thead th {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  padding: 0 12px 9px 0;
+  font-size: 11.5px;
+  font-weight: 620;
+}
+
+tbody td {
+  vertical-align: top;
+  border-bottom: 1px solid #f0f2f4;
+  padding: 9px 12px 9px 0;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding-right: 16px;
+}
+
+.mono {
+  color: var(--ink-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.delta {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta.good {
+  color: var(--good);
+}
+
+.delta.warn {
+  color: var(--warn);
+}
+
+.badge {
+  letter-spacing: .02em;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge.quiet {
+  color: var(--ink-3);
+  background: #f0f2f5;
+}
+
+.caveat {
+  border-left: 3px solid var(--border);
+  color: var(--ink-2);
+  background: #fbfcfd;
+  border-radius: 0 5px 5px 0;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+
+.caveat strong {
+  color: var(--ink);
+}
+
+.truncate {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+}
+
+.funnel-row {
+  grid-template-columns: 116px 1fr 128px;
+  align-items: center;
+  gap: 12px;
+  display: grid;
+}
+
+.funnel-row + .funnel-row {
+  margin-top: 9px;
+}
+
+.funnel-label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.funnel-track {
+  background: #f0f2f5;
+  border-radius: 5px;
+  height: 26px;
+  overflow: hidden;
+}
+
+.funnel-fill {
+  background: var(--accent);
+  border-radius: 5px;
+  height: 100%;
+}
+
+.funnel-fill.terminal {
+  background: var(--good);
+}
+
+.funnel-meta {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 12px;
+}
+
+.funnel-meta strong {
+  font-weight: 620;
+}
+
+.legend {
+  color: var(--ink-2);
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 12px;
+  display: flex;
+}
+
+.legend span {
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+
+.swatch {
+  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+.note {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid #f0dfb8;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: 12.5px;
+}
+
+.note strong {
+  font-weight: 640;
+}
+
+.note a {
+  text-decoration: underline;
+}
+
+.note.ok {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: #bfe0cd;
+}
+
+.note.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: #f2c9c4;
+}
+
+.note.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: #f0dfb8;
+}
+
+.upload-row input[type="file"] {
+  cursor: pointer;
+  background: #fbfcfd;
+  border: 1px dashed #c6ccd4;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 440px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+
+.upload-row input[type="file"]:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn {
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background .12s, border-color .12s;
+  display: inline-flex;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f4f6f8;
+  border-color: #b6bec7;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #24496e;
+  border-color: #24496e;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+code {
+  background: #f0f2f5;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.chart-wrap {
+  width: 100%;
+  height: 260px;
+}
+
+.diff-table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.diff-table th, .diff-table td {
+  text-align: right;
+  border-bottom: 1px solid #eceef1;
+  padding: 4px 8px;
+}
+
+.diff-table thead th {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.diff-table tbody th {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.diff-table thead th:first-child, .diff-table tbody th:first-child {
+  text-align: left;
+}
+
+.diff-table tr:last-child th, .diff-table tr:last-child td {
+  border-bottom: 0;
+}
+
+tr.partial td, tr.partial th {
+  background: var(--warn-soft);
+}
+
+tr.current td, tr.current th {
+  background: var(--accent-soft);
+}
+
+tr.current.partial td, tr.current.partial th {
+  background: var(--warn-soft);
+}
+
+tr.future td, tr.future th {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.seg {
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.seg a {
+  color: var(--ink);
+  background: #fff;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.seg a + a {
+  border-left: 1px solid #ccd2d9;
+}
+
+.seg a.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .funnel-row {
+    grid-template-columns: 84px 1fr 96px;
+  }
+
+  .shell {
+    padding: 0 14px 48px;
+  }
+}
+
+/*# sourceMappingURL=src_app_globals_162hn9o.css.map*/
+</style><title>Recruitment Dashboard</title><meta name="description" content="Hiring funnel analytics"/></head><body><div hidden=""><!--$--><!--/$--></div><div class="shell"><header class="masthead"><div><h1>Recruitment Dashboard</h1><p>Hiring funnel analytics · onboarded = started · Hong Kong time</p></div></header><nav class="nav"><a href="index.html">Overview</a><a href="funnel.html">Funnel</a><a href="pipeline.html">Pipeline</a><a href="requisitions.html">Requisitions</a><a href="sources.html">Sources</a><a href="insights.html">Insights</a><a href="data.html">Data</a></nav><main><div class="stack"><section class="card"><h2>Upload a workbook</h2><p class="sub">Replace or extend the spreadsheet, then bring it in here. The database currently holds this many applications.</p><p class="sub" style="margin-top:-8px"><strong style="color:var(--ink);font-size:15px">508</strong> <!-- -->applications loaded</p><div><div class="upload-row"><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Recruitment workbook"/></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" disabled="">Validate</button><button class="btn primary" disabled="">Import</button><a class="btn" href="template.xlsx" download="">Download template</a></div><p class="sub" style="margin-top:12px;margin-bottom:0">Validate checks the file and reports every problem without writing anything, and shows how many rows would be new, changed or identical. Import writes it in one transaction; if any row fails, the whole file is rolled back. Import never deletes rows that are missing from your file.</p></div></section><section class="card"><h2>Getting the file right</h2><p class="sub">The things that most often cause a rejected upload.</p><ul class="sub" style="margin-top:0;margin-bottom:0;padding-left:18px;line-height:1.75"><li>Delete the example rows in the template before uploading — two in <code>requisitions</code>, three in <code>applications</code>, two in <code>source_costs</code>. They are marked <code>REQ-EXAMPLE-n</code>, <code>APP-EXAMPLE-n</code> and <code>EXAMPLE-&lt;channel&gt;</code>, and an upload that still contains them is rejected outright.</li><li>Delete merged cells. ExcelJS reads them as blank, so they look like missing data.</li><li>Clear any filters, otherwise hidden rows are still read (this is usually what you want, but be aware of it).</li><li>If any of <code>PI_status</code>, <code>SI_status</code> or <code>FI_status</code> is <code>fail</code>, <code>reasons</code> is mandatory. The database enforces it, not just the upload.</li><li>Stage dates must not run backwards. A filled <code>onboarding_date</code> means the candidate was hired.</li><li>Uploading the same file twice changes nothing. Rows you delete from the file are not deleted from the database.</li><li>If every ID in your file already exists, the import is a no-op. The report says so explicitly instead of showing a row count that looks like success.</li></ul></section><section class="card"><h2>Upload history</h2><p class="sub">Rows in file is how much the spreadsheet held. New and changed is what it did to the database — a file of rows that all already existed shows 0 new.</p><table><thead><tr><th>File</th><th class="num">Rows in file</th><th class="num">New</th><th class="num">Changed</th><th class="num">Identical</th><th class="num">Warnings</th><th>Uploaded</th><th>Archived</th></tr></thead><tbody><tr><td class="mono">seed.ts (synthetic)</td><td class="num muted">18<!-- --> / <!-- -->508</td><td class="num muted" title="recorded before per-row diffs were recorded">—</td><td class="num muted">—</td><td class="num muted">—</td><td class="num muted">1</td><td class="muted">56d<!-- --> ago</td><td class="muted">no</td></tr></tbody></table></section></div><!--$--><!--/$--></main></div></body></html>

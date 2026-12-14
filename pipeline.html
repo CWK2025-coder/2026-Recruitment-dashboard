@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><style>
+/* [project]/src/app/globals.css [app-client] (css) */
+:root {
+  --bg: #f6f7f9;
+  --panel: #fff;
+  --border: #e3e6ea;
+  --ink: #16191d;
+  --ink-2: #5b6472;
+  --ink-3: #8b95a3;
+  --accent: #2f5d8a;
+  --accent-soft: #eaf1f8;
+  --good: #1f7a4d;
+  --good-soft: #e6f4ec;
+  --warn: #9a6212;
+  --warn-soft: #fdf3e0;
+  --bad: #a33227;
+  --bad-soft: #fbecea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, PingFang HK, Microsoft JhengHei, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.masthead {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 28px 0 18px;
+  display: flex;
+}
+
+.masthead h1 {
+  letter-spacing: -.01em;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.masthead p {
+  color: var(--ink-3);
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.nav {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 24px;
+  display: flex;
+}
+
+.nav a {
+  color: var(--ink-2);
+  border: 1px solid #0000;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px 20px;
+}
+
+.card h2 {
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  color: var(--ink-2);
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.card .sub {
+  color: var(--ink-3);
+  margin: 0 0 16px;
+  font-size: 12.5px;
+}
+
+.grid {
+  gap: 16px;
+  display: grid;
+}
+
+.grid.kpis {
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+}
+
+.grid.two {
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.stack > * + * {
+  margin-top: 16px;
+}
+
+.kpi-label {
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.kpi-value {
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 7px;
+  font-size: 27px;
+  font-weight: 660;
+}
+
+.kpi-value .unit {
+  color: var(--ink-3);
+  margin-left: 2px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.kpi-note {
+  color: var(--ink-3);
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.kpi-note.good {
+  color: var(--good);
+}
+
+.kpi-note.warn {
+  color: var(--warn);
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.pill.open {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.on_hold {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.closed {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+.pill.hired {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.pill.rejected {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.pill.withdrawn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill.inprogress {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.unknown {
+  color: var(--ink-3);
+  background: #eef0f3;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+thead th {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  padding: 0 12px 9px 0;
+  font-size: 11.5px;
+  font-weight: 620;
+}
+
+tbody td {
+  vertical-align: top;
+  border-bottom: 1px solid #f0f2f4;
+  padding: 9px 12px 9px 0;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding-right: 16px;
+}
+
+.mono {
+  color: var(--ink-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.delta {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta.good {
+  color: var(--good);
+}
+
+.delta.warn {
+  color: var(--warn);
+}
+
+.badge {
+  letter-spacing: .02em;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge.quiet {
+  color: var(--ink-3);
+  background: #f0f2f5;
+}
+
+.caveat {
+  border-left: 3px solid var(--border);
+  color: var(--ink-2);
+  background: #fbfcfd;
+  border-radius: 0 5px 5px 0;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+
+.caveat strong {
+  color: var(--ink);
+}
+
+.truncate {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+}
+
+.funnel-row {
+  grid-template-columns: 116px 1fr 128px;
+  align-items: center;
+  gap: 12px;
+  display: grid;
+}
+
+.funnel-row + .funnel-row {
+  margin-top: 9px;
+}
+
+.funnel-label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.funnel-track {
+  background: #f0f2f5;
+  border-radius: 5px;
+  height: 26px;
+  overflow: hidden;
+}
+
+.funnel-fill {
+  background: var(--accent);
+  border-radius: 5px;
+  height: 100%;
+}
+
+.funnel-fill.terminal {
+  background: var(--good);
+}
+
+.funnel-meta {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 12px;
+}
+
+.funnel-meta strong {
+  font-weight: 620;
+}
+
+.legend {
+  color: var(--ink-2);
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 12px;
+  display: flex;
+}
+
+.legend span {
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+
+.swatch {
+  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+.note {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid #f0dfb8;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: 12.5px;
+}
+
+.note strong {
+  font-weight: 640;
+}
+
+.note a {
+  text-decoration: underline;
+}
+
+.note.ok {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: #bfe0cd;
+}
+
+.note.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: #f2c9c4;
+}
+
+.note.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: #f0dfb8;
+}
+
+.upload-row input[type="file"] {
+  cursor: pointer;
+  background: #fbfcfd;
+  border: 1px dashed #c6ccd4;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 440px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+
+.upload-row input[type="file"]:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn {
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background .12s, border-color .12s;
+  display: inline-flex;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f4f6f8;
+  border-color: #b6bec7;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #24496e;
+  border-color: #24496e;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+code {
+  background: #f0f2f5;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.chart-wrap {
+  width: 100%;
+  height: 260px;
+}
+
+.diff-table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.diff-table th, .diff-table td {
+  text-align: right;
+  border-bottom: 1px solid #eceef1;
+  padding: 4px 8px;
+}
+
+.diff-table thead th {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.diff-table tbody th {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.diff-table thead th:first-child, .diff-table tbody th:first-child {
+  text-align: left;
+}
+
+.diff-table tr:last-child th, .diff-table tr:last-child td {
+  border-bottom: 0;
+}
+
+tr.partial td, tr.partial th {
+  background: var(--warn-soft);
+}
+
+tr.current td, tr.current th {
+  background: var(--accent-soft);
+}
+
+tr.current.partial td, tr.current.partial th {
+  background: var(--warn-soft);
+}
+
+tr.future td, tr.future th {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.seg {
+  border: 1px solid #ccd2d9;
+  border-radius: 7px;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.seg a {
+  color: var(--ink);
+  background: #fff;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.seg a + a {
+  border-left: 1px solid #ccd2d9;
+}
+
+.seg a.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .funnel-row {
+    grid-template-columns: 84px 1fr 96px;
+  }
+
+  .shell {
+    padding: 0 14px 48px;
+  }
+}
+
+/*# sourceMappingURL=src_app_globals_162hn9o.css.map*/
+</style><title>Recruitment Dashboard</title><meta name="description" content="Hiring funnel analytics"/></head><body><div hidden=""><!--$--><!--/$--></div><div class="shell"><header class="masthead"><div><h1>Recruitment Dashboard</h1><p>Hiring funnel analytics · onboarded = started · Hong Kong time</p></div></header><nav class="nav"><a href="index.html">Overview</a><a href="funnel.html">Funnel</a><a href="pipeline.html">Pipeline</a><a href="requisitions.html">Requisitions</a><a href="sources.html">Sources</a><a href="insights.html">Insights</a><a href="data.html">Data</a></nav><main><div class="stack"><div class="note"><strong>120<!-- --> candidate<!-- -->s<!-- --> sitting over 21 days</strong> <!-- -->in their current stage. Sorted oldest-waited first — the top of the table is where to act.</div><section class="card"><h2>Active pipeline</h2><p class="sub">120 candidates with no terminal outcome. Candidates who declined or were rejected are excluded.</p><div class="legend" style="margin-top:0;margin-bottom:16px"><span><span class="swatch" style="background:var(--accent)"></span>Applied<!-- -->: <!-- -->55</span><span><span class="swatch" style="background:var(--accent)"></span>Screening<!-- -->: <!-- -->37</span><span><span class="swatch" style="background:var(--accent)"></span>Interview<!-- -->: <!-- -->26</span><span><span class="swatch" style="background:var(--accent)"></span>Final interview<!-- -->: <!-- -->2</span></div><div style="overflow-x:auto"><table><thead><tr><th>Candidate</th><th>Role</th><th>Dept</th><th>Source</th><th>Stage</th><th class="num">Days waiting</th><th>Applied</th></tr></thead><tbody><tr><td><div>Oscar Au</div><div class="mono">APP-00065</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Inbound</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>283d</strong></td><td class="muted">2026-03-07</td></tr><tr><td><div>Priscilla Au</div><div class="mono">APP-00053</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>279d</strong></td><td class="muted">2026-03-10</td></tr><tr><td><div>Lau Mak</div><div class="mono">APP-00043</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Career Site</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>272d</strong></td><td class="muted">2026-03-17</td></tr><tr><td><div>Lau Leung</div><div class="mono">APP-00063</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>269d</strong></td><td class="muted">2026-03-19</td></tr><tr><td><div>Xavier Cheung</div><div class="mono">APP-00052</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>268d</strong></td><td class="muted">2026-03-21</td></tr><tr><td><div>Priscilla Yip</div><div class="mono">APP-00035</div></td><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">Agency</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>266d</strong></td><td class="muted">2026-03-24</td></tr><tr><td><div>Zachary Au</div><div class="mono">APP-00014</div></td><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>261d</strong></td><td class="muted">2026-03-27</td></tr><tr><td><div>Hector Yip</div><div class="mono">APP-00010</div></td><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">Inbound</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>260d</strong></td><td class="muted">2026-03-30</td></tr><tr><td><div>Karen Lam</div><div class="mono">APP-00025</div></td><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">Other</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>257d</strong></td><td class="muted">2026-04-02</td></tr><tr><td><div>Queenie Lam</div><div class="mono">APP-00032</div></td><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>242d</strong></td><td class="muted">2026-04-16</td></tr><tr><td><div>Zachary Liu</div><div class="mono">APP-00003</div></td><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>241d</strong></td><td class="muted">2026-04-17</td></tr><tr><td><div>Zachary Yip</div><div class="mono">APP-00068</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>238d</strong></td><td class="muted">2026-03-31</td></tr><tr><td><div>Karen Leung</div><div class="mono">APP-00034</div></td><td class="truncate">Operations Analyst</td><td class="muted">Operations</td><td class="muted">Referral</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>235d</strong></td><td class="muted">2026-04-19</td></tr><tr><td><div>Sandy Liu</div><div class="mono">APP-00056</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>235d</strong></td><td class="muted">2026-04-23</td></tr><tr><td><div>Yvonne Au</div><div class="mono">APP-00090</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Referral</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>235d</strong></td><td class="muted">2026-04-18</td></tr><tr><td><div>Wendy Poon</div><div class="mono">APP-00120</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>229d</strong></td><td class="muted">2026-04-29</td></tr><tr><td><div>Xavier Wong</div><div class="mono">APP-00072</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Inbound</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>225d</strong></td><td class="muted">2026-05-03</td></tr><tr><td><div>Wendy Chow</div><div class="mono">APP-00134</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>224d</strong></td><td class="muted">2026-05-03</td></tr><tr><td><div>Zachary Cheung</div><div class="mono">APP-00122</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Agency</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>224d</strong></td><td class="muted">2026-05-04</td></tr><tr><td><div>Ivy Chan</div><div class="mono">APP-00100</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Other</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>221d</strong></td><td class="muted">2026-05-08</td></tr><tr><td><div>Desmond Lam</div><div class="mono">APP-00091</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>218d</strong></td><td class="muted">2026-05-10</td></tr><tr><td><div>Jason Leung</div><div class="mono">APP-00189</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">Agency</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>209d</strong></td><td class="muted">2026-05-18</td></tr><tr><td><div>Nadia Chan</div><div class="mono">APP-00081</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>208d</strong></td><td class="muted">2026-05-21</td></tr><tr><td><div>Ada Wong</div><div class="mono">APP-00204</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">Career Site</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>206d</strong></td><td class="muted">2026-05-13</td></tr><tr><td><div>Hector Lee</div><div class="mono">APP-00194</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>206d</strong></td><td class="muted">2026-05-23</td></tr><tr><td><div>Xavier Liu</div><div class="mono">APP-00096</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>204d</strong></td><td class="muted">2026-05-24</td></tr><tr><td><div>Oscar Tsang</div><div class="mono">APP-00105</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>203d</strong></td><td class="muted">2026-05-16</td></tr><tr><td><div>Zachary Poon</div><div class="mono">APP-00107</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>202d</strong></td><td class="muted">2026-05-25</td></tr><tr><td><div>Grace Au</div><div class="mono">APP-00178</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>201d</strong></td><td class="muted">2026-05-25</td></tr><tr><td><div>Tina Lee</div><div class="mono">APP-00094</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>200d</strong></td><td class="muted">2026-05-25</td></tr><tr><td><div>Mandy Cheung</div><div class="mono">APP-00200</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>197d</strong></td><td class="muted">2026-05-31</td></tr><tr><td><div>Fung Leung</div><div class="mono">APP-00177</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">Referral</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>196d</strong></td><td class="muted">2026-05-25</td></tr><tr><td><div>Tina Lam</div><div class="mono">APP-00088</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>190d</strong></td><td class="muted">2026-05-19</td></tr><tr><td><div>Fung Lee</div><div class="mono">APP-00191</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>190d</strong></td><td class="muted">2026-06-08</td></tr><tr><td><div>Rex Leung</div><div class="mono">APP-00224</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">Agency</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>189d</strong></td><td class="muted">2026-06-08</td></tr><tr><td><div>Karen Mak</div><div class="mono">APP-00085</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>189d</strong></td><td class="muted">2026-06-09</td></tr><tr><td><div>Sandy Poon</div><div class="mono">APP-00113</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">Agency</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>189d</strong></td><td class="muted">2026-05-29</td></tr><tr><td><div>Nadia Lee</div><div class="mono">APP-00129</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>189d</strong></td><td class="muted">2026-05-28</td></tr><tr><td><div>Yvonne Ho</div><div class="mono">APP-00078</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Career Site</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>187d</strong></td><td class="muted">2026-06-06</td></tr><tr><td><div>Ada Ng</div><div class="mono">APP-00211</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>186d</strong></td><td class="muted">2026-06-11</td></tr><tr><td><div>Oscar Au</div><div class="mono">APP-00209</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">Career Site</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>183d</strong></td><td class="muted">2026-06-09</td></tr><tr><td><div>Elaine Poon</div><div class="mono">APP-00111</div></td><td class="truncate">Sales Development Rep</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>183d</strong></td><td class="muted">2026-06-03</td></tr><tr><td><div>Una Mak</div><div class="mono">APP-00227</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>179d</strong></td><td class="muted">2026-06-18</td></tr><tr><td><div>Brian Leung</div><div class="mono">APP-00141</div></td><td class="truncate">Data Analyst</td><td class="muted">Product</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>177d</strong></td><td class="muted">2026-06-20</td></tr><tr><td><div>Oscar Lee</div><div class="mono">APP-00203</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>175d</strong></td><td class="muted">2026-06-16</td></tr><tr><td><div>Wendy Chow</div><div class="mono">APP-00154</div></td><td class="truncate">Data Analyst</td><td class="muted">Product</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>174d</strong></td><td class="muted">2026-06-23</td></tr><tr><td><div>Fung Ho</div><div class="mono">APP-00251</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>172d</strong></td><td class="muted">2026-06-26</td></tr><tr><td><div>Priscilla Chan</div><div class="mono">APP-00197</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>171d</strong></td><td class="muted">2026-06-23</td></tr><tr><td><div>Mandy Ho</div><div class="mono">APP-00239</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>171d</strong></td><td class="muted">2026-06-16</td></tr><tr><td><div>Ivy Liu</div><div class="mono">APP-00246</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Agency</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>171d</strong></td><td class="muted">2026-06-14</td></tr><tr><td><div>Priscilla Au</div><div class="mono">APP-00167</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>171d</strong></td><td class="muted">2026-06-27</td></tr><tr><td><div>Una Mak</div><div class="mono">APP-00237</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Inbound</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>170d</strong></td><td class="muted">2026-06-27</td></tr><tr><td><div>Jason Poon</div><div class="mono">APP-00176</div></td><td class="truncate">Product Manager</td><td class="muted">Product</td><td class="muted">Other</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>170d</strong></td><td class="muted">2026-06-23</td></tr><tr><td><div>Mandy Poon</div><div class="mono">APP-00285</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Referral</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>170d</strong></td><td class="muted">2026-06-27</td></tr><tr><td><div>Tina Lai</div><div class="mono">APP-00233</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>168d</strong></td><td class="muted">2026-06-27</td></tr><tr><td><div>Xavier Au</div><div class="mono">APP-00158</div></td><td class="truncate">Data Analyst</td><td class="muted">Product</td><td class="muted">Career Site</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>167d</strong></td><td class="muted">2026-06-19</td></tr><tr><td><div>Sandy Tsang</div><div class="mono">APP-00161</div></td><td class="truncate">Data Analyst</td><td class="muted">Product</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>165d</strong></td><td class="muted">2026-06-30</td></tr><tr><td><div>Grace Lam</div><div class="mono">APP-00281</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>165d</strong></td><td class="muted">2026-06-24</td></tr><tr><td><div>Zachary Mak</div><div class="mono">APP-00248</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>162d</strong></td><td class="muted">2026-07-02</td></tr><tr><td><div>Mandy Lee</div><div class="mono">APP-00207</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>161d</strong></td><td class="muted">2026-07-04</td></tr><tr><td><div>Priscilla Ng</div><div class="mono">APP-00257</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>159d</strong></td><td class="muted">2026-06-28</td></tr><tr><td><div>Oscar Chow</div><div class="mono">APP-00139</div></td><td class="truncate">Data Analyst</td><td class="muted">Product</td><td class="muted">Referral</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>156d</strong></td><td class="muted">2026-06-30</td></tr><tr><td><div>Ada Tsang</div><div class="mono">APP-00301</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Agency</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>155d</strong></td><td class="muted">2026-07-11</td></tr><tr><td><div>Lau Lam</div><div class="mono">APP-00290</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Other</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>153d</strong></td><td class="muted">2026-07-03</td></tr><tr><td><div>Lau Chan</div><div class="mono">APP-00241</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>153d</strong></td><td class="muted">2026-07-14</td></tr><tr><td><div>Rex Lai</div><div class="mono">APP-00259</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>150d</strong></td><td class="muted">2026-07-17</td></tr><tr><td><div>Ivy Ng</div><div class="mono">APP-00297</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Agency</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>146d</strong></td><td class="muted">2026-07-18</td></tr><tr><td><div>Nadia Tsang</div><div class="mono">APP-00349</div></td><td class="truncate">Frontend Engineer</td><td class="muted">Engineering</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>142d</strong></td><td class="muted">2026-07-24</td></tr><tr><td><div>Elaine Ng</div><div class="mono">APP-00250</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>141d</strong></td><td class="muted">2026-06-20</td></tr><tr><td><div>Zachary Liu</div><div class="mono">APP-00230</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>138d</strong></td><td class="muted">2026-07-29</td></tr><tr><td><div>Fung Au</div><div class="mono">APP-00232</div></td><td class="truncate">Solutions Consultant</td><td class="muted">Sales</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>138d</strong></td><td class="muted">2026-07-23</td></tr><tr><td><div>Elaine Poon</div><div class="mono">APP-00337</div></td><td class="truncate">Product Designer</td><td class="muted">Product</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>138d</strong></td><td class="muted">2026-07-25</td></tr><tr><td><div>Carmen Chow</div><div class="mono">APP-00319</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Other</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>134d</strong></td><td class="muted">2026-08-02</td></tr><tr><td><div>Ivy Mak</div><div class="mono">APP-00264</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>134d</strong></td><td class="muted">2026-08-02</td></tr><tr><td><div>Lau Lee</div><div class="mono">APP-00294</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Other</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>133d</strong></td><td class="muted">2026-08-03</td></tr><tr><td><div>Ivy Lam</div><div class="mono">APP-00330</div></td><td class="truncate">Product Designer</td><td class="muted">Product</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>132d</strong></td><td class="muted">2026-08-04</td></tr><tr><td><div>Grace Leung</div><div class="mono">APP-00238</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>129d</strong></td><td class="muted">2026-07-22</td></tr><tr><td><div>Mandy Lam</div><div class="mono">APP-00298</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>123d</strong></td><td class="muted">2026-08-13</td></tr><tr><td><div>Ada Lai</div><div class="mono">APP-00407</div></td><td class="truncate">Backend Engineer</td><td class="muted">Engineering</td><td class="muted">Referral</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>123d</strong></td><td class="muted">2026-08-06</td></tr><tr><td><div>Oscar Poon</div><div class="mono">APP-00317</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>122d</strong></td><td class="muted">2026-08-15</td></tr><tr><td><div>Wendy Liu</div><div class="mono">APP-00357</div></td><td class="truncate">Frontend Engineer</td><td class="muted">Engineering</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>119d</strong></td><td class="muted">2026-08-12</td></tr><tr><td><div>Wendy Au</div><div class="mono">APP-00332</div></td><td class="truncate">Product Designer</td><td class="muted">Product</td><td class="muted">Career Site</td><td><span class="pill inprogress">Final interview</span></td><td class="num"><strong>118d</strong></td><td class="muted">2026-08-01</td></tr><tr><td><div>Oscar Mak</div><div class="mono">APP-00367</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>116d</strong></td><td class="muted">2026-08-20</td></tr><tr><td><div>Zachary Lai</div><div class="mono">APP-00406</div></td><td class="truncate">Backend Engineer</td><td class="muted">Engineering</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>116d</strong></td><td class="muted">2026-08-20</td></tr><tr><td><div>Desmond Wong</div><div class="mono">APP-00387</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>114d</strong></td><td class="muted">2026-08-22</td></tr><tr><td><div>Victor Mak</div><div class="mono">APP-00401</div></td><td class="truncate">Backend Engineer</td><td class="muted">Engineering</td><td class="muted">Agency</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>114d</strong></td><td class="muted">2026-08-09</td></tr><tr><td><div>Lau Chan</div><div class="mono">APP-00313</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>110d</strong></td><td class="muted">2026-08-27</td></tr><tr><td><div>Brian Leung</div><div class="mono">APP-00305</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Referral</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>109d</strong></td><td class="muted">2026-07-29</td></tr><tr><td><div>Nadia Chow</div><div class="mono">APP-00396</div></td><td class="truncate">Backend Engineer</td><td class="muted">Engineering</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>108d</strong></td><td class="muted">2026-08-28</td></tr><tr><td><div>Nadia Cheung</div><div class="mono">APP-00434</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Career Site</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>108d</strong></td><td class="muted">2026-08-28</td></tr><tr><td><div>Jason Lai</div><div class="mono">APP-00382</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Inbound</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>104d</strong></td><td class="muted">2026-08-29</td></tr><tr><td><div>Desmond Lee</div><div class="mono">APP-00431</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>102d</strong></td><td class="muted">2026-09-04</td></tr><tr><td><div>Elaine Yip</div><div class="mono">APP-00347</div></td><td class="truncate">Frontend Engineer</td><td class="muted">Engineering</td><td class="muted">Referral</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>101d</strong></td><td class="muted">2026-09-04</td></tr><tr><td><div>Hector Wong</div><div class="mono">APP-00335</div></td><td class="truncate">Product Designer</td><td class="muted">Product</td><td class="muted">Career Site</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>100d</strong></td><td class="muted">2026-09-03</td></tr><tr><td><div>Yvonne Ng</div><div class="mono">APP-00360</div></td><td class="truncate">Frontend Engineer</td><td class="muted">Engineering</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Final interview</span></td><td class="num"><strong>99d</strong></td><td class="muted">2026-08-23</td></tr><tr><td><div>Tina Yip</div><div class="mono">APP-00441</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>97d</strong></td><td class="muted">2026-09-06</td></tr><tr><td><div>Fung Cheung</div><div class="mono">APP-00343</div></td><td class="truncate">Frontend Engineer</td><td class="muted">Engineering</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>96d</strong></td><td class="muted">2026-09-09</td></tr><tr><td><div>Una Tsang</div><div class="mono">APP-00427</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>95d</strong></td><td class="muted">2026-09-10</td></tr><tr><td><div>Ivy Lam</div><div class="mono">APP-00311</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Agency</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>90d</strong></td><td class="muted">2026-08-28</td></tr><tr><td><div>Rex Lee</div><div class="mono">APP-00487</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Agency</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>88d</strong></td><td class="muted">2026-09-17</td></tr><tr><td><div>Tina Tsang</div><div class="mono">APP-00321</div></td><td class="truncate">People Ops Partner</td><td class="muted">Operations</td><td class="muted">Inbound</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>84d</strong></td><td class="muted">2026-08-29</td></tr><tr><td><div>Yvonne Ho</div><div class="mono">APP-00372</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Inbound</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>82d</strong></td><td class="muted">2026-09-23</td></tr><tr><td><div>Oscar Poon</div><div class="mono">APP-00483</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Career Site</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>82d</strong></td><td class="muted">2026-09-23</td></tr><tr><td><div>Desmond Leung</div><div class="mono">APP-00388</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>80d</strong></td><td class="muted">2026-09-14</td></tr><tr><td><div>Brian Chan</div><div class="mono">APP-00404</div></td><td class="truncate">Backend Engineer</td><td class="muted">Engineering</td><td class="muted">Referral</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>77d</strong></td><td class="muted">2026-09-25</td></tr><tr><td><div>Zachary Liu</div><div class="mono">APP-00391</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Agency</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>76d</strong></td><td class="muted">2026-09-29</td></tr><tr><td><div>Desmond Lai</div><div class="mono">APP-00480</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>75d</strong></td><td class="muted">2026-09-11</td></tr><tr><td><div>Desmond Ho</div><div class="mono">APP-00366</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>74d</strong></td><td class="muted">2026-10-01</td></tr><tr><td><div>Una Chan</div><div class="mono">APP-00398</div></td><td class="truncate">Backend Engineer</td><td class="muted">Engineering</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>71d</strong></td><td class="muted">2026-09-27</td></tr><tr><td><div>Ada Liu</div><div class="mono">APP-00479</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Career Site</td><td><span class="pill inprogress">Screening</span></td><td class="num"><strong>68d</strong></td><td class="muted">2026-10-05</td></tr><tr><td><div>Elaine Lam</div><div class="mono">APP-00385</div></td><td class="truncate">Finance Manager</td><td class="muted">Operations</td><td class="muted">Agency</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>67d</strong></td><td class="muted">2026-10-08</td></tr><tr><td><div>Jason Au</div><div class="mono">APP-00482</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>65d</strong></td><td class="muted">2026-10-10</td></tr><tr><td><div>Nadia Chan</div><div class="mono">APP-00429</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Other</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>65d</strong></td><td class="muted">2026-10-03</td></tr><tr><td><div>Tina Yip</div><div class="mono">APP-00486</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>61d</strong></td><td class="muted">2026-10-08</td></tr><tr><td><div>Sandy Wong</div><div class="mono">APP-00414</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>58d</strong></td><td class="muted">2026-10-17</td></tr><tr><td><div>Yvonne Chow</div><div class="mono">APP-00494</div></td><td class="truncate">Mobile Engineer</td><td class="muted">Engineering</td><td class="muted">Agency</td><td><span class="pill inprogress">Applied</span></td><td class="num"><strong>55d</strong></td><td class="muted">2026-10-20</td></tr><tr><td><div>Karen Lee</div><div class="mono">APP-00444</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Inbound</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>52d</strong></td><td class="muted">2026-10-05</td></tr><tr><td><div>Una Lam</div><div class="mono">APP-00478</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">Referral</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>49d</strong></td><td class="muted">2026-09-29</td></tr><tr><td><div>Sandy Poon</div><div class="mono">APP-00443</div></td><td class="truncate">DevOps Engineer</td><td class="muted">Engineering</td><td class="muted">Other</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>43d</strong></td><td class="muted">2026-10-18</td></tr><tr><td><div>Ivy Poon</div><div class="mono">APP-00474</div></td><td class="truncate">Account Executive</td><td class="muted">Sales</td><td class="muted">LinkedIn</td><td><span class="pill inprogress">Interview</span></td><td class="num"><strong>30d</strong></td><td class="muted">2026-10-27</td></tr></tbody></table></div></section></div><!--$--><!--/$--></main></div></body></html>
